@@ -26,6 +26,7 @@ CITIES = {  # slug on Luma -> (name, url slug on this site)
     'zurich': ('Zurich', 'zurich'), 'barcelona': ('Barcelona', 'barcelona'), 'lisbon': ('Lisbon', 'lisbon'),
     'tel-aviv': ('Tel Aviv', 'tel-aviv'), 'dc': ('Washington, DC', 'washington-dc'), 'miami': ('Miami', 'miami'),
 }
+INDEXNOW_KEY = 'ce38e82e2fc0e8ce6505edab362d94a8'  # public by design: IndexNow verifies it from the site
 DAYS = 21
 OUT = Path(__file__).parent / 'docs'
 CSS = """
@@ -156,6 +157,8 @@ def main() -> None:
     page('', 'AI & Tech Events Radar: Meetups and Hackathons in ' + str(len(cards)) + ' Cities, Updated Daily', f'{total} upcoming AI and tech events in {len(cards)} cities: San Francisco, New York, London, Berlin, Singapore and more. Dates, venues, prices. Updated daily.', body)
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                      ''.join(f'<url><loc>{u}</loc><lastmod>{today:%Y-%m-%d}</lastmod><changefreq>daily</changefreq></url>' for u in urls) + '</urlset>')
+    (OUT / f'{INDEXNOW_KEY}.txt').write_text(INDEXNOW_KEY)
+    (OUT / 'urls.json').write_text(json.dumps(urls))
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
     print(f'{total} events, {len(cards)} city pages')
 
