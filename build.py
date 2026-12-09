@@ -71,7 +71,7 @@ def page(path: str, title: str, desc: str, body: str, ld: dict | None = None) ->
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>' if ld else ''}
 </head><body><main>{body}
 <footer>Independent listing, not affiliated with Luma. Events come from public pages on <a href="https://luma.com/discover" rel="nofollow">luma.com</a> and belong to their organizers; always check the event page for the latest details.
-Updated daily with <a href="{ACTOR}">Luma Events Monitor</a> on Apify, by <a href="https://apify.com/eladlydev">EladlyDev</a>.</footer></main></body></html>"""
+Updated daily with <a href="{ACTOR}">Luma Events Monitor</a> on Apify, by <a href="https://apify.com/eladlydev">EladlyDev</a>. See also: <a href="https://eladlydev.github.io/ai-jobs-radar/">AI Jobs Radar</a>, open jobs at 30 AI companies.</footer></main></body></html>"""
     f = OUT / path / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc, encoding='utf-8')
